@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="西雅圖探索誌：兩週冬季旅程，城市、雪山、雨林與太平洋海岸的每日探索。">
+<title>西雅圖探索誌｜兩週冬季旅程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root { --y: #ffcc00; --k: #000; --ink: #222; --g6: #666; --g9: #999; --g3: #333; --bg2: #f5f5f5;
+  --sans: "Montserrat", "Noto Sans TC", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; font: 15px/1.75 var(--sans); color: var(--ink); background: #fff; }
+a { color: inherit; } img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3, h4, p { margin: 0; }
+:focus-visible { outline: 3px solid var(--y); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 10px; top: 10px; z-index: 99; background: #fff; padding: 6px 10px; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 20; height: 60px; background: #fff; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; gap: 36px; padding: 0 28px; }
+.brand { display: flex; flex-direction: column; line-height: 1.05; text-decoration: none; }
+.brand b { font-weight: 900; font-size: 15px; letter-spacing: .5px; text-transform: uppercase; }
+.brand small { font-size: 11px; letter-spacing: 4px; color: var(--g3); margin-top: 3px; padding-top: 3px; border-top: 3px solid var(--y); }
+.bar nav { display: flex; gap: 28px; font-weight: 500; font-size: 15px; overflow-x: auto; }
+.bar nav a { text-decoration: none; white-space: nowrap; padding: 18px 0; border-bottom: 3px solid transparent; }
+.bar nav a:hover { border-bottom-color: var(--y); }
+
+/* hero: full-bleed photograph */
+.hero { position: relative; height: calc(100vh - 60px); min-height: 520px; background: #111; color: #fff; overflow: hidden; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,0) 55%), linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,0) 60%); }
+.hero-text { position: absolute; z-index: 1; left: 6%; bottom: 12%; max-width: 980px; }
+.kicker { display: inline-block; color: var(--y); font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+.hero h1 { font-size: clamp(40px, 6vw, 84px); font-weight: 900; line-height: 1.15; margin: 10px 0 16px; letter-spacing: 1px; }
+.hero p { font-size: 18px; max-width: 560px; opacity: .92; }
+.hero .cta { display: inline-block; margin-top: 26px; background: var(--y); color: #000; font-weight: 700; padding: 12px 22px; text-decoration: none; letter-spacing: 1px; }
+.photo-credit { position: absolute; z-index: 1; right: 4%; bottom: 5%; text-align: right; font-size: 13px; max-width: 46%; }
+.photo-credit strong { display: block; font-size: 15px; font-weight: 700; }
+.photo-credit strong span { color: var(--y); padding: 0 6px; }
+.photo-credit a { text-underline-offset: 3px; }
+
+/* section titles: English kicker + Chinese title + yellow rule */
+.sec-title { text-align: center; margin-bottom: 38px; }
+.sec-title .en { display: block; font-weight: 900; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+.sec-title h2 { font-size: 30px; font-weight: 900; letter-spacing: 2px; }
+.sec-title h2::after { content: ""; display: block; width: 52px; height: 4px; background: var(--y); margin: 12px auto 0; }
+.dark { background: #000; color: #fff; }
+.wrap { max-width: 1200px; margin: auto; padding: 70px 28px; }
+
+/* glance */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--g3); }
+.stat { padding: 26px 18px 6px; border-right: 1px solid var(--g3); }
+.stat:last-child { border-right: 0; }
+.stat .label { color: var(--y); font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+.stat strong { display: block; font-size: 30px; font-weight: 900; margin-top: 4px; }
+.stat small { color: var(--g9); font-size: 12px; }
+
+/* day nav */
+.daynav { position: relative; display: flex; overflow-x: auto; border-bottom: 1px solid #ddd; margin-bottom: 40px; scrollbar-width: thin; }
+.daynav button { flex: 0 0 auto; padding: 12px 16px 10px; font-weight: 700; font-size: 14px; color: var(--g6); border-bottom: 4px solid transparent; white-space: nowrap; }
+.daynav button small { display: block; font-size: 11px; font-weight: 500; letter-spacing: 1px; }
+.daynav button:hover { color: #000; }
+.daynav button[aria-selected="true"] { color: #000; border-bottom-color: var(--y); }
+
+/* day feature: big photo + story list */
+.feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; }
+.feature-photo figure { margin: 0; position: sticky; top: 84px; }
+.feature-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #ddd; }
+figcaption.by { font-size: 12px; color: var(--g6); padding-top: 8px; line-height: 1.6; }
+figcaption.by b { color: #000; }
+.meta-line { font-size: 13px; color: var(--g6); }
+.meta-line .cat { color: #c79a00; font-weight: 700; padding-right: 8px; margin-right: 8px; border-right: 1px solid #ccc; }
+.feature h3 { font-size: 32px; font-weight: 900; line-height: 1.3; margin: 6px 0 10px; }
+.feature .dek { color: var(--g3); font-size: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
+.facts span { background: var(--bg2); padding: 3px 10px; font-size: 13px; }
+.facts .warn { background: #fff4c2; }
+.stories { list-style: none; padding: 0; margin: 22px 0 0; border-top: 3px solid #000; }
+.story { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e3e3e3; }
+.story.nophoto { grid-template-columns: 1fr; }
+.story img { width: 120px; height: 90px; object-fit: cover; background: #ddd; }
+.story h4 { font-size: 17px; font-weight: 700; line-height: 1.45; margin: 2px 0 4px; }
+.story .cost { font-size: 13px; color: var(--g6); }
+.story .by { font-size: 11px; color: var(--g9); margin-top: 4px; }
+.story .by a { color: inherit; }
+details { font-size: 14px; margin-top: 6px; }
+details summary { cursor: pointer; font-weight: 700; font-size: 13px; letter-spacing: 1px; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: " ＋"; color: #c79a00; } details[open] summary::after { content: " －"; }
+details p { margin-top: 6px; border-left: 3px solid var(--y); padding-left: 10px; color: var(--g3); white-space: pre-line; overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin-top: 6px; }
+.links a { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--y); }
+.stay { margin-top: 18px; padding: 14px 16px; background: #000; color: #fff; font-size: 14px; }
+.stay b { color: var(--y); }
+.alert { margin-top: 14px; }
+
+/* photo of the day grid */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; grid-auto-flow: dense; gap: 6px; }
+.tile { position: relative; overflow: hidden; margin: 0; background: #111; }
+.tile.wide { grid-column: span 2; } .tile.tall { grid-row: span 2; }
+.tile button { position: absolute; inset: 0; width: 100%; padding: 0; text-align: left; color: #fff; }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s, opacity .3s; opacity: .92; }
+.tile button:hover img { transform: scale(1.05); opacity: 1; }
+.tile .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 10px; background: linear-gradient(0deg, rgba(0,0,0,.85), transparent); }
+.tile .cap b { display: block; font-size: 15px; }
+.tile .cap small { font-size: 11px; opacity: .85; }
+.tile .cap .d { color: var(--y); font-weight: 700; font-size: 12px; letter-spacing: 1px; }
+
+/* footer */
+footer { background: #000; color: #bbb; font-size: 13px; padding: 40px 28px; }
+footer .in { max-width: 1200px; margin: auto; display: grid; gap: 12px; }
+footer .brandline { color: #fff; font-weight: 900; font-size: 16px; }
+footer .brandline::after { content: ""; display: block; width: 40px; height: 3px; background: var(--y); margin-top: 8px; }
+footer button { border: 1px solid #555; color: #fff; padding: 7px 14px; font-size: 13px; margin-right: 8px; }
+footer button:hover { border-color: var(--y); }
+footer a { color: #fff; text-underline-offset: 3px; }
+
+dialog { border: 0; padding: 0; background: #000; color: #fff; max-width: min(1100px, 96vw); }
+dialog::backdrop { background: rgba(0,0,0,.85); }
+dialog .x { position: absolute; right: 10px; top: 4px; font-size: 32px; color: #fff; z-index: 2; }
+dialog img { width: 100%; max-height: 78vh; object-fit: contain; }
+dialog .pad { padding: 14px 20px 20px; }
+dialog .pad h3 { font-size: 20px; font-weight: 900; }
+dialog .go { margin-top: 10px; background: var(--y); color: #000; font-weight: 700; padding: 8px 14px; }
+#credits-dialog { background: #fff; color: var(--ink); }
+#credits-dialog .x { color: #000; }
+#credits-dialog .pad { max-height: 82vh; overflow: auto; }
+#credits-dialog ol { font-size: 13px; padding-left: 22px; }
+
+@media (max-width: 900px) {
+  .feature { grid-template-columns: 1fr; gap: 20px; } .feature-photo figure { position: static; }
+  .stats { grid-template-columns: 1fr 1fr; } .stat:nth-child(2) { border-right: 0; } .stat { border-bottom: 1px solid var(--g3); }
+  .grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+  .photo-credit { left: 6%; right: 6%; max-width: none; text-align: left; bottom: 3%; } .hero-text { bottom: 20%; }
+}
+@media (max-width: 560px) {
+  .bar { gap: 18px; padding: 0 14px; } .bar nav { gap: 16px; font-size: 14px; }
+  .wrap { padding: 50px 16px; } .story { grid-template-columns: 92px 1fr; } .story img { width: 92px; height: 70px; }
+  .feature h3 { font-size: 26px; } .stat strong { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile img { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#explore">跳到每日行程</a>
+<header class="bar">
+  <a class="brand" href="#top"><b>Seattle Field Notes</b><small>西雅圖探索誌</small></a>
+  <nav aria-label="主選單"><a href="#glance">旅程概覽</a><a href="#explore">每日探索</a><a href="#photos">每日一圖</a><a href="#credits">照片來源</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="封面">
+    <img id="hero-img" alt="" fetchpriority="high">
+    <div class="hero-text">
+      <span class="kicker">旅遊｜Winter Expedition</span>
+      <h1>雨林、雪山與太平洋：<br>西雅圖的十四天冬季探索</h1>
+      <p>從派克市場的清晨到霍河雨林的苔蘚，從雷尼爾山的雪原到奧林匹克半島的海蝕柱。</p>
+      <a class="cta" href="#explore">開始探索 →</a>
+    </div>
+    <div class="photo-credit" id="hero-credit"></div>
+  </section>
+
+  <section id="glance" class="dark"><div class="wrap">
+    <div class="sec-title"><span class="en">Trip at a Glance</span><h2>旅程概覽</h2></div>
+    <div class="stats">
+      <div class="stat"><span class="label">天數</span><strong id="s-days">—</strong><small id="s-when"></small></div>
+      <div class="stat"><span class="label">移動</span><strong id="s-move">—</strong><small>市區大眾運輸，遠程租車自駕</small></div>
+      <div class="stat"><span class="label">步行</span><strong id="s-walk">—</strong><small>全程合計</small></div>
+      <div class="stat"><span class="label">花費（估計）</span><strong id="s-cost">—</strong><small id="rate"></small></div>
+    </div>
+  </div></section>
+
+  <section id="explore"><div class="wrap">
+    <div class="sec-title"><span class="en">Daily Exploration</span><h2>每日探索</h2></div>
+    <div class="daynav" id="daynav" role="tablist" aria-label="選擇第幾天"></div>
+    <div id="day" role="tabpanel" tabindex="0"><p class="meta-line">正在讀行程…</p></div>
+  </div></section>
+
+  <section id="photos" class="dark"><div class="wrap">
+    <div class="sec-title"><span class="en">Photo of the Day</span><h2>每日一圖</h2></div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+</main>
+
+<footer id="credits"><div class="in">
+  <div class="brandline">西雅圖探索誌 Seattle Field Notes</div>
+  <div>私人練習用的旅遊網頁，非營利。金額是估計，不是報價；時間是西雅圖當地時間。與任何雜誌或媒體品牌無關。</div>
+  <div><button type="button" id="credits-open">照片來源與授權（全部）</button><button type="button" id="csv">下載 Google My Maps 匯入檔</button></div>
+  <div>照片 <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>（每張照片的作者與授權寫在照片旁）·
+    地圖連結 <a href="https://developers.google.com/maps/documentation/urls/get-started">Google Maps URLs</a>（不需要金鑰）·
+    天氣 <a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）·
+    景點介紹 <a href="https://en.wikivoyage.org/">Wikivoyage</a>（CC BY-SA 4.0）·
+    匯率 <a href="https://frankfurter.dev/">Frankfurter</a></div>
+</div></footer>
+
+<dialog id="photo-dialog" aria-label="照片"><button class="x" type="button" aria-label="關閉">×</button><div id="photo-content"></div></dialog>
+<dialog id="credits-dialog" aria-label="照片來源"><button class="x" type="button" aria-label="關閉">×</button><div class="pad"><h3>照片來源與授權</h3><p class="meta-line">照片都來自 Wikimedia Commons，依各自授權使用；畫面會依版面裁切，原圖請點來源連結。</p><ol id="credits-list"></ol></div></dialog>
+
+<noscript><p style="padding:20px">這一頁要開啟 JavaScript 才看得到每日行程。</p></noscript>
+<script src="photos.js"></script>
+<script src="itinerary.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const ntd = (n) => "NT$" + Math.round(n).toLocaleString("en-US");
+const KIND = { sight: "探索", food: "美食", transit: "交通", shop: "購物" };
+const PHOTOS = window.PHOTOS || {}, RULES = window.PHOTO_RULES || [];
+const trip = window.ITINERARY;
+const HERO = "hoh";
+
+const hasPos = (p) => !!p && isFinite(p.lat) && isFinite(p.lng);
+const ll = (p) => encodeURIComponent(`${p.lat},${p.lng}`);
+const placeUrl = (p) => `https://www.google.com/maps/search/?api=1&query=${ll(p)}`;
+const legUrl = (a, b) => `https://www.google.com/maps/dir/?api=1&origin=${ll(a)}&destination=${ll(b)}&travelmode=transit`;
+const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
+const linkify = (s) => esc(s).replace(/https?:\/\/[^\s，。、）)]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.length > 48 ? u.slice(0, 45) + "…" : u}</a>`);
+const rate = (cur) => (trip.rates_to_twd || {})[cur];
+const twd = (c, cur) => Number(c || 0) * (rate(cur) ?? 0);
+const hasDate = () => /^\d{4}-\d{2}-\d{2}$/.test(trip.start_date || "");
+const sorted = (d) => [...((d && d.items) || [])].sort((a, b) => String(a.start).localeCompare(String(b.start)));
+const keyFor = (name) => (RULES.find(([re]) => new RegExp(re).test(name)) || [])[1];
+const photoOf = (name) => { const k = keyFor(name); return k && PHOTOS[k] ? { key: k, ...PHOTOS[k] } : null; };
+const lic = (p) => p.licenseUrl ? ext(p.licenseUrl, esc(p.license)) : esc(p.license);
+const by = (p) => `Photograph by ${ext(p.source, esc(p.author))} · ${lic(p)} · Wikimedia Commons`;
+const pad2 = (n) => String(n).padStart(2, "0");
+const plain = (s) => String(s || "").replace(/（.*?）/g, "");
+
+function init() {
+  if (!trip || typeof trip !== "object") { $("day").innerHTML = '<p class="meta-line">行程資料讀不到，請稍後重新整理這一頁。</p>'; return; }
+  const len = trip.length_days || 14;
+  const h = PHOTOS[HERO];
+  if (h) { $("hero-img").src = h.src; $("hero-img").alt = h.caption;
+    $("hero-credit").innerHTML = `<strong>每日一圖<span>｜</span>${esc(h.caption)}</strong>Photograph by ${ext(h.source, esc(h.author))} · ${lic(h)}`; }
+
+  let total = 0, walk = 0, nights = 0, drive = 0;
+  for (const d of trip.days || []) {
+    if (d.stay) { total += twd(d.stay.cost, d.stay.currency); nights++; }
+    for (const it of d.items || []) { total += twd(it.cost, it.currency); walk += Number(it.walk_km || 0); }
+    if ((d.items || []).some((it) => it.name.startsWith("自駕"))) drive++;
+  }
+  $("s-days").textContent = `${len} 天 ${nights} 晚`;
+  $("s-when").textContent = hasDate() ? trip.start_date + " 出發" : `${trip.start_date || ""}出發 · 冬季`;
+  $("s-move").textContent = drive ? `自駕 ${drive} 天` : "大眾運輸";
+  $("s-walk").textContent = `${Math.round(walk)} km`;
+  $("s-cost").textContent = ntd(total);
+  renderRate();
+
+  let nav = "";
+  for (let n = 1; n <= len; n++) {
+    const d = (trip.days || []).find((x) => x.day === n);
+    nav += `<button role="tab" id="tab-${n}" data-day="${n}" aria-selected="false" aria-controls="day">DAY ${pad2(n)}<small>${esc(plain(d && d.base))}</small></button>`;
+  }
+  $("daynav").innerHTML = nav;
+  $("daynav").onclick = (e) => { const b = e.target.closest("button[data-day]"); if (b) showDay(+b.dataset.day, true); };
+  $("daynav").onkeydown = (e) => {
+    const cur = +document.querySelector('#daynav [aria-selected="true"]').dataset.day;
+    if (e.key === "ArrowRight" && cur < len) showDay(cur + 1, true, true);
+    if (e.key === "ArrowLeft" && cur > 1) showDay(cur - 1, true, true);
+  };
+  const fromHash = +(location.hash.match(/^#day-(\d+)$/) || [])[1];
+  showDay(fromHash >= 1 && fromHash <= len ? fromHash : 1, false);
+  renderGrid(len);
+  $("credits-list").innerHTML = Object.values(PHOTOS).map((p) => `<li>${esc(p.caption)}：${by(p)}</li>`).join("");
+}
+
+function showDay(n, user, focus) {
+  for (const b of document.querySelectorAll("#daynav button")) b.setAttribute("aria-selected", String(+b.dataset.day === n));
+  const tab = $("tab-" + n), bar = $("daynav"); bar.scrollTo({ left: tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+  if (focus) tab.focus();
+  if (user) history.replaceState(null, "", "#day-" + n);
+  const d = (trip.days || []).find((x) => x.day === n);
+  const items = sorted(d);
+  if (!items.length) { $("day").innerHTML = `<p class="meta-line">第 ${n} 天還沒排。</p>`; return; }
+  let cost = d.stay ? twd(d.stay.cost, d.stay.currency) : 0, walk = 0;
+  for (const it of items) { cost += twd(it.cost, it.currency); walk += Number(it.walk_km || 0); }
+  const sights = items.filter((it) => it.kind === "sight");
+  const lead = items.map((it) => photoOf(it.name)).find(Boolean);
+  const headline = sights.length ? sights.slice(0, 2).map((it) => plain(it.name)).join("與") : plain(items[0].name);
+  let html = `<div class="feature"><div class="feature-photo">${lead ? `<figure><img src="${esc(lead.src)}" alt="${esc(lead.caption)}" width="1280" height="960"><figcaption class="by"><b>${esc(lead.caption)}</b>　${by(lead)}</figcaption></figure>` : ""}</div>
+    <div><div class="meta-line"><span class="cat">DAY ${pad2(n)}</span>${esc(d.base || "")}</div>
+    <h3>${esc(headline)}</h3>
+    <p class="dek">${sights.length ? `今天的 ${sights.length} 個探索點：${esc(sights.map((it) => plain(it.name)).join("、"))}。` : "移動與休息的一天。"}</p>
+    <div class="facts"><span>步行 ${walk.toFixed(1)} km</span><span>當天約 ${ntd(cost)}</span>${d.weather_risk ? '<span class="warn">⚠ 天氣與路況</span>' : ""}</div>
+    ${d.weather_risk ? `<details class="alert"><summary>天氣與路況提醒</summary><p>${linkify(d.weather_risk)}</p></details>` : ""}
+    <ol class="stories">`;
+  items.forEach((it, i) => {
+    const prev = items[i - 1], p = photoOf(it.name);
+    const money = Number(it.cost || 0) ? `${Number(it.cost).toLocaleString("en-US")} ${esc(it.currency)}${it.currency === "TWD" ? "" : " ≈ " + ntd(twd(it.cost, it.currency))}` : "免費或沒列費用";
+    const links = [];
+    if (hasPos(it)) links.push(ext(placeUrl(it), "地圖"));
+    if (hasPos(it) && hasPos(prev)) links.push(ext(legUrl(prev, it), "怎麼去"));
+    if (it.wikivoyage) links.push(ext(`https://en.wikivoyage.org/wiki/${encodeURIComponent(it.wikivoyage.replace(/ /g, "_"))}`, "Wikivoyage"));
+    html += `<li class="story${p ? "" : " nophoto"}">${p ? `<img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy" width="1280" height="960">` : ""}
+      <div><div class="meta-line"><span class="cat">${esc(KIND[it.kind] || it.kind)}</span>${esc(it.start)}–${esc(it.end)}</div>
+      <h4>${esc(it.name)}</h4><div class="cost">${money}${Number(it.walk_km || 0) ? ` · 步行 ${esc(it.walk_km)} km` : ""}</div>
+      ${p ? `<div class="by">${by(p)}</div>` : ""}
+      ${it.note ? `<details><summary>交通與備註</summary><p>${linkify(it.note)}</p></details>` : ""}
+      ${links.length ? `<div class="links">${links.join("")}</div>` : ""}</div></li>`;
+  });
+  html += `</ol>${d.stay ? `<div class="stay"><b>今晚住</b>　${esc(d.stay.name)} · 約 ${Number(d.stay.cost || 0).toLocaleString("en-US")} ${esc(d.stay.currency)} ≈ ${ntd(twd(d.stay.cost, d.stay.currency))}</div>` : ""}</div></div>`;
+  $("day").innerHTML = html;
+}
+
+function renderGrid(len) {
+  const seen = new Map();
+  for (let n = 1; n <= len; n++) for (const it of sorted((trip.days || []).find((x) => x.day === n))) { const k = keyFor(it.name); if (k && PHOTOS[k] && !seen.has(k)) seen.set(k, n); }
+  for (const [k, p] of Object.entries(PHOTOS)) if (!seen.has(k) && p.day) seen.set(k, p.day);
+  const shape = (i) => (i % 7 === 0 ? " wide tall" : i % 5 === 2 ? " tall" : i % 6 === 4 ? " wide" : "");
+  $("grid").innerHTML = [...seen].map(([k, n], i) => { const p = PHOTOS[k]; return `<figure class="tile${shape(i)}">
+    <button type="button" data-photo="${k}" data-day="${n}" aria-label="${esc(p.caption)}，看大圖"><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy">
+    <span class="cap"><span class="d">DAY ${pad2(n)}</span><b>${esc(p.caption)}</b><small>Photograph by ${esc(p.author)} · ${esc(p.license)}</small></span></button></figure>`; }).join("");
+  $("grid").onclick = (e) => {
+    const b = e.target.closest("button[data-photo]"); if (!b) return;
+    const p = PHOTOS[b.dataset.photo], n = +b.dataset.day;
+    $("photo-content").innerHTML = `<img src="${esc(p.src)}" alt="${esc(p.caption)}"><div class="pad"><span class="kicker">每日一圖 · DAY ${pad2(n)}</span><h3>${esc(p.caption)}</h3>
+      <p style="font-size:13px;opacity:.85">${by(p)}</p><button type="button" class="go" id="go-day">看第 ${n} 天的行程 →</button></div>`;
+    $("photo-dialog").showModal();
+    $("go-day").onclick = () => { $("photo-dialog").close(); showDay(n, true); $("explore").scrollIntoView(); };
+  };
+}
+$("credits-open").onclick = () => $("credits-dialog").showModal();
+for (const dlg of document.querySelectorAll("dialog")) {
+  dlg.querySelector(".x").onclick = () => dlg.close();
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+}
+
+$("csv").onclick = () => {
+  if (!trip) return;
+  const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
+  const rows = ["name,lat,lng,day,start,kind"];
+  for (const d of trip.days || []) {
+    for (const it of d.items || []) if (hasPos(it)) rows.push([q(it.name), it.lat, it.lng, d.day, q(it.start), q(KIND[it.kind] || it.kind)].join(","));
+    if (hasPos(d.stay)) rows.push([q(d.stay.name), d.stay.lat, d.stay.lng, d.day, q(""), q("住宿")].join(","));
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + rows.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }));
+  a.download = "seattle-trip-for-my-maps.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+let live = null;
+function renderRate() {
+  const cur = trip.country === "JP" ? "JPY" : trip.country === "KR" ? "KRW" : "USD";
+  $("rate").textContent = `匯率 1 ${cur} = ${rate(cur) ?? "?"} TWD${live ? `（今天約 ${live.toFixed(2)}，Frankfurter）` : ""}`;
+}
+fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=TWD")
+  .then((r) => r.json()).then((j) => { if (j.rates && j.rates.TWD && trip && trip.country === "US") { live = j.rates.TWD; renderRate(); } }).catch(() => {});
+
+init();
+</script>
+</body>
+</html>
